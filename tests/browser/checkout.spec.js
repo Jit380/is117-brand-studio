@@ -36,7 +36,12 @@ for (const width of [320, 375, 768, 1280]) {
     expect(ref).toMatch(/^EKO-[a-f0-9-]{36}$/);
     await page.reload();
     for (const productFirst of [false, true]) {
-      if (productFirst) await page.goto("/?view=product");
+      if (productFirst) {
+        await page.goto("/?view=product");
+        await expect(
+          page.getByRole("radio", { name: "M", exact: true }),
+        ).toBeInViewport();
+      }
       await page.locator("[data-history]").first().click();
       await expect(page.locator(".receipt-ref")).toHaveText([ref]);
       await expect(page.locator("#panel-content")).toContainText(

@@ -233,7 +233,7 @@ button.text-action {
   padding-block: 28px;
 }
 
-@media (width <= 700px) {
+@media (width <= 800px) {
   .product-first .product-photo {
     max-height: 160px;
     overflow: hidden;
