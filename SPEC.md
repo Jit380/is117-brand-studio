@@ -125,3 +125,9 @@ The [research decision](https://github.com/Jit380/white-shirt-research/issues/1)
 The approved Plan sets one fictional $20 unit price and zero tax and shipping. The story-first storefront and product-first query view share a product form, bag, order review, confirmation and history. Each size accepts 1–99 units. Unconfirmed bags reset on navigation. Confirmed receipts survive a reload in the same browser. Blocked or damaged storage keeps the bag available to retry. Clearing history requires a second action. Analytics remains a future Plan item.
 
 [Implementation issue](https://github.com/Jit380/is117-brand-studio/issues/5) · [Improve record and verification](https://jit380.github.io/white-shirt-research/improve.html)
+
+### Published checkout evidence
+
+On December 3, a 375px Chromium client confirmed two M shirts for $40.00 on GitHub Pages. After reload, both layout histories returned exactly one matching reference. A separate keyboard-only journey reached quantity, size, add, review, confirmation and history, with a visible outline on review and Escape returning to the storefront. Published mobile Lighthouse checks scored 94 performance / 100 accessibility for A and 91 / 100 for B. The full suite passed seven server and 27 browser tests. The tablet correction has a first-viewport regression at all four widths.
+
+[Receipt and screenshots](https://jit380.github.io/white-shirt-research/improve.html) · [Checkout PR](https://github.com/Jit380/is117-brand-studio/pull/6) · [Tablet PR](https://github.com/Jit380/is117-brand-studio/pull/7) · [Research review](https://github.com/Jit380/white-shirt-research/pull/8)
