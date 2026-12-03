@@ -21,6 +21,7 @@
 
     <link rel="stylesheet" href="eko-finish.css" />
     <link rel="stylesheet" href="eko-editorial.css" />
+    <link rel="stylesheet" href="checkout.css" />
     <script src="eko-motion.js" defer></script>
     <script src="eko-thread.js" defer></script>
   </head>
@@ -72,6 +73,7 @@
           <img
             class="reference-shirt"
             src="assets/eko-shirt-editorial.png"
+            srcset="assets/eko-shirt-editorial.webp"
             alt="Plain white crew-neck shirt with soft sculptural folds, an AI-generated concept"
             width="1024"
             height="1365"
@@ -87,6 +89,7 @@
           <img
             class="reference-knot"
             src="assets/eko-knot.png"
+            srcset="assets/eko-knot.webp"
             alt="Sculptural knot of entirely white fabric against a charcoal background; concept imagery"
             width="1024"
             height="1365"
@@ -101,6 +104,7 @@
           <img
             class="reference-quilt"
             src="assets/eko-quilt.png"
+            srcset="assets/eko-quilt.webp"
             alt="Original conceptual patchwork of ivory and lavender cloth with visible stitching; not an archival quilt"
             width="1024"
             height="1365"
@@ -151,6 +155,7 @@
               <img
                 class="eko-detail"
                 src="assets/eko-shirt-editorial.png"
+                srcset="assets/eko-shirt-editorial.webp"
                 alt="Enlarged front-view concept showing the white shirt’s neckline, sleeve and hem"
                 width="1254"
                 height="1254"
@@ -222,6 +227,7 @@
         <div class="product-photo">
           <img
             src="assets/eko-shirt-editorial.png"
+            srcset="assets/eko-shirt-editorial.webp"
             alt="The same unbranded white T-shirt, shown from the front"
             width="1254"
             height="1254"
@@ -235,8 +241,24 @@
             A familiar silhouette. A meaning of your own. For ordinary days, and
             everything they hold.
           </p>
-          <div class="product-line"><span>Color</span><span>White</span></div>
+          <div class="product-line">
+            <span>White · Concept tee</span><strong>$20.00</strong>
+          </div>
           <form id="product-form" novalidate>
+            <label class="quantity-label"
+              >Quantity
+              <input
+                id="quantity"
+                type="number"
+                min="1"
+                max="99"
+                step="1"
+                value="1"
+                aria-describedby="quantity-error"
+            /></label>
+            <p id="quantity-error" class="error" role="alert" hidden>
+              Choose a whole quantity from 1 to 99 per size.
+            </p>
             <fieldset aria-describedby="size-help">
               <legend>Choose your demo size</legend>
               <p id="size-help">
@@ -277,27 +299,56 @@
               </svg>
             </button>
           </form>
-          <div id="demo-bag" class="bag-status">
-            <p
-              id="bag-status"
-              class="status"
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              Your demo bag is empty.
-            </p>
-            <ul id="bag-items" class="bag-items"></ul>
-            <button id="clear-bag" class="clear-bag" type="button" disabled>
-              Empty demo bag
-            </button>
-          </div>
           <p class="notice">
-            A product concept. Image is an AI-generated visualization. Demo
-            sizes only; no orders or payments. Your bag resets on refresh.
+            A product concept. Image is an AI-generated visualization. Fictional
+            demo pricing. No payments or personal details. Your bag resets on
+            refresh. Confirmed receipts stay in this browser.
           </p>
         </div>
       </section>
+      <section id="demo-bag" class="checkout frame" aria-labelledby="bag-title">
+        <div class="bag-heading">
+          <div>
+            <p class="eyebrow">EKO / Demo checkout</p>
+            <h2 id="bag-title">Your bag.</h2>
+          </div>
+          <button type="button" class="text-action" data-history>
+            Demo order history
+          </button>
+        </div>
+        <p id="bag-status" role="status">Your demo bag is empty.</p>
+        <ul id="bag-items" class="order-lines"></ul>
+        <div class="bill">
+          <span>Demo tax &amp; shipping</span><span>$0.00</span
+          ><strong>Total</strong><strong id="total">$0.00</strong>
+        </div>
+        <div class="checkout-actions">
+          <button id="review" class="checkout-primary" type="button" disabled>
+            Review order</button
+          ><button id="clear-bag" class="text-action" type="button" disabled>
+            Empty demo bag
+          </button>
+        </div>
+        <p class="checkout-links">
+          <a href="./">A · Story first</a>
+          <a href="?view=product">B · Product first</a>
+        </p>
+      </section>
+      <dialog id="order-panel" aria-labelledby="panel-title">
+        <div class="panel-banner">
+          <img src="assets/eko-receipt-lotus.webp" alt="" /><span
+            >EKO / Demo checkout</span
+          >
+        </div>
+        <div class="panel-body">
+          <button id="close-panel" type="button" class="text-action">
+            Close
+          </button>
+          <h2 id="panel-title" tabindex="-1">Order review</h2>
+          <div id="panel-content"></div>
+          <p id="panel-error" role="alert"></p>
+        </div>
+      </dialog>
     </main>
     <footer class="footer frame">
       <a class="logo" href="#main" aria-label="EKO back to top">
@@ -311,6 +362,10 @@
       </a>
       <p class="footer-tagline">Quiet strength. Worn every day.</p>
       <nav class="direction-switch" aria-label="More about EKO">
+        <button type="button" class="text-action" data-history>
+          Demo order history
+        </button>
+        <a href="?view=product">Product-first version</a>
         <a href="styleguide.html">Style guide</a>
         <a href="explorations/index.html">Design studies</a>
       </nav>

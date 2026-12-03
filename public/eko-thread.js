@@ -34,7 +34,9 @@
     const history = box(".reference-history");
     const closer = box("#closer");
     const lotus = box("#meaning");
-    const product = box("#shirt");
+    const product = document.body.classList.contains("product-first")
+      ? { top: lotus.bottom, bottom: lotus.bottom, height: 0 }
+      : box("#shirt");
     const end = box(".footer");
     const right = width - 10;
     let route;

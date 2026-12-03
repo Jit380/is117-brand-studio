@@ -1,6 +1,6 @@
 # IS117 Brand Studio
 
-**EKO — For all you carry.** A white-shirt concept with a three-part editorial opening, sculptural fabric imagery, expressive typography and a matching live style guide. The demo bag supports size selection, adding and emptying; it does not place orders or accept payments.
+**EKO — For all you carry.** A white-shirt concept with a three-part editorial opening, sculptural fabric imagery, expressive typography and a matching live style guide. Choose a size and quantity, edit your bag and confirm a fictional $20-per-shirt order. Receipts stay in this browser. [Compare product-first](https://jit380.github.io/is117-brand-studio/?view=product) · [Improve submission](https://jit380.github.io/white-shirt-research/improve.html).
 
 [Storefront](https://jit380.github.io/is117-brand-studio/) · [Live style guide](https://jit380.github.io/is117-brand-studio/styleguide.html)
 

@@ -119,3 +119,9 @@ The learner reviewed the short LEARNING.md summary for accuracy/removals before 
 The mobile stylesheet hid the first header destination at 600px and below. The storefront header now wraps when necessary and exposes both “The meaning” and “The shirt.” The size group explains that garment measurements are unavailable. Missing-size feedback is associated with invalid controls until a choice is made.
 
 The [research decision](https://github.com/Jit380/white-shirt-research/issues/1) explains the competitor evidence and architecture trade-offs. The [implementation issue](https://github.com/Jit380/is117-brand-studio/issues/3) tracks engineering results and the outstanding classmate walkthrough. The four viewport checks in [studio.spec.js](tests/browser/studio.spec.js) exercise header access, horizontal overflow, size guidance and error recovery through adding a medium shirt.
+
+## Final demo checkout · December 3
+
+The approved Plan sets one fictional $20 unit price and zero tax and shipping. The story-first storefront and product-first query view share a product form, bag, order review, confirmation and history. Each size accepts 1–99 units. Unconfirmed bags reset on navigation. Confirmed receipts survive a reload in the same browser. Blocked or damaged storage keeps the bag available to retry. Clearing history requires a second action. Analytics remains a future Plan item.
+
+[Implementation issue](https://github.com/Jit380/is117-brand-studio/issues/5) · [Improve record and verification](https://jit380.github.io/white-shirt-research/improve.html)
