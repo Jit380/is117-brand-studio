@@ -1,0 +1,260 @@
+.checkout,
+#order-panel {
+  --plum: #49344f;
+  --rule: #d6cbd8;
+
+  color: #352939;
+  background: #f4eff5;
+}
+
+.checkout.frame {
+  width: min(810px, calc(100% - 32px));
+  margin: 0 auto clamp(48px, 8vw, 100px);
+  padding: clamp(20px, 5vw, 54px);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.bag-heading,
+.checkout-actions,
+.checkout-links,
+.line-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+.bag-heading {
+  justify-content: space-between;
+}
+
+.checkout h2,
+#order-panel h2 {
+  font:
+    400 clamp(36px, 6vw, 60px)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.2em 0;
+}
+
+:where(.checkout) p,
+:where(#order-panel) p {
+  line-height: 1.5;
+}
+
+.checkout-links {
+  margin: 24px 0 0;
+  font-size: 0.875rem;
+}
+
+.quantity-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-block: 18px;
+}
+
+.quantity-label input {
+  width: 5em;
+  min-height: 44px;
+  border: 1px solid #87788b;
+  background: white;
+  padding: 8px;
+  font: inherit;
+  border-radius: 4px;
+}
+
+.order-lines {
+  padding: 0;
+  margin: 20px 0;
+  list-style: none;
+}
+
+.order-line {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding-block: 16px;
+}
+
+.order-line img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.order-line p {
+  margin: 0 0 5px;
+}
+
+.line-actions {
+  gap: 8px;
+}
+
+.line-actions button {
+  min-width: 40px;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--plum);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.text-action,
+.checkout-links a {
+  color: #52365e;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+button.text-action {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.checkout-primary {
+  border: 0;
+  border-radius: 30px;
+  background: var(--plum);
+  color: white;
+  padding: 14px 24px;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.checkout-primary:hover {
+  background: #35233c;
+}
+
+:where(.checkout) button:disabled,
+:where(#order-panel) button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.bill {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  border-block: 1px solid var(--rule);
+  padding-block: 16px;
+  margin-block: 20px;
+}
+
+.bill strong {
+  font-size: 1.2rem;
+}
+
+#order-panel {
+  padding: 0;
+  border: 1px solid #a895ac;
+  border-radius: 12px;
+  width: min(500px, calc(100% - 24px));
+  max-height: 90dvh;
+  margin: auto;
+  overflow: auto;
+}
+
+#order-panel::backdrop {
+  background: rgb(32 20 36 / 56%);
+}
+
+.panel-banner {
+  position: relative;
+  background: #262329;
+  height: 96px;
+  overflow: hidden;
+}
+
+.panel-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.panel-banner span {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  color: white;
+  background: #362a3d;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.panel-body {
+  padding: clamp(18px, 4vw, 32px);
+}
+
+#close-panel {
+  float: right;
+}
+
+#order-panel h2 {
+  clear: both;
+  font-size: 2.5rem;
+}
+
+#panel-error {
+  color: #792744;
+}
+
+.receipt-ref {
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+
+.product-first .topbar {
+  position: relative;
+  inset: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 68px;
+}
+
+.product-first .nav a {
+  display: inline-flex;
+}
+
+.product-first #shirt {
+  padding-block: 28px;
+}
+
+@media (width <= 700px) {
+  .product-first .product-photo {
+    max-height: 160px;
+    overflow: hidden;
+  }
+
+  .product-first .product-photo img {
+    object-fit: contain;
+    height: 160px;
+  }
+
+  .product-first #shirt {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-primary {
+    transition: none;
+  }
+}
+
+#panel-content > button {
+  margin: 8px 12px 0 0;
+}

@@ -33,3 +33,7 @@ AI assisted with imagery, code, the style guide, research, wording, checks and p
 See [SPEC.md](SPEC.md), [published site](https://jit380.github.io/is117-brand-studio/), [revision 9064578](https://github.com/Jit380/is117-brand-studio/commit/90645787c66ec4b17888f3abc88b77e4075c5e2e) and [successful publication / live checks](https://github.com/Jit380/is117-brand-studio/actions/runs/41474503263).
 
 **Next step:** Use the reviewed records with the project submission. Preserve earlier-chat context gaps and reuse existing answers; review any later excerpt changes before publishing them.
+
+### Checkout engineering record · December 3
+
+AI implemented the approved Plan and wrote browser checks for invalid inputs, a duplicate tap and recovery of the same receipt across both layouts. The Improve record separates automated observations from human review. A successful localStorage write is the point at which the interface may tell the shopper their order was saved. The learner’s own checkout walkthrough and reflection are pending.
