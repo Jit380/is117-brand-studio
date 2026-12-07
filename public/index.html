@@ -22,12 +22,34 @@
     <link rel="stylesheet" href="eko-finish.css" />
     <link rel="stylesheet" href="eko-editorial.css" />
     <link rel="stylesheet" href="checkout.css" />
+    <link rel="stylesheet" href="privacy.css" />
+    <script src="cookie-preferences.js" defer></script>
     <script src="eko-motion.js" defer></script>
     <script src="eko-thread.js" defer></script>
   </head>
 
   <body class="postmodern eko-final">
     <a class="skip" href="#main">Skip to content</a>
+
+    <section id="cookie-banner" aria-labelledby="cookie-title" hidden>
+      <div class="cookie-banner-inner">
+        <div>
+          <h2 id="cookie-title" tabindex="-1">Your privacy matters.</h2>
+          <p>
+            EKO uses essential browser storage to remember your cookie
+            preference and save confirmed demo orders. You can change your
+            optional cookie preference at any time. EKO currently uses no
+            optional cookies. Learn more in our
+            <a href="privacy.html">Privacy Policy</a> and
+            <a href="terms.html">Terms &amp; Conditions</a>.
+          </p>
+        </div>
+        <div class="cookie-actions">
+          <button type="button" data-consent="all">Accept All</button>
+          <button type="button" data-consent="essential">Essential Only</button>
+        </div>
+      </div>
+    </section>
 
     <svg
       class="journey-thread"
@@ -40,7 +62,7 @@
       <path class="thread-trace" />
       <circle class="thread-tip" r="3.5" />
     </svg>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <div class="reference-panels">
         <section class="reference-hero" aria-labelledby="hero-title">
           <header class="topbar frame">
@@ -368,6 +390,18 @@
         <a href="?view=product">Product-first version</a>
         <a href="styleguide.html">Style guide</a>
         <a href="explorations/index.html">Design studies</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <button
+          id="cookie-preferences"
+          type="button"
+          class="text-action"
+          aria-controls="cookie-banner"
+          aria-expanded="false"
+          hidden
+        >
+          Cookie Preferences
+        </button>
       </nav>
     </footer>
   </body>

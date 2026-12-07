@@ -1,0 +1,114 @@
+html {
+  scroll-padding-bottom: var(--cookie-banner-height, 0);
+}
+
+.eko-final {
+  padding-bottom: var(--cookie-banner-height, 0);
+}
+
+#cookie-banner {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  max-height: 50dvh;
+  overflow: auto;
+  background: var(--color-paper);
+  border-top: 1px solid var(--color-line);
+  box-shadow: 0 -5px 24px rgb(37 35 35 / 8%);
+}
+
+.cookie-banner-inner {
+  width: min(75rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 0.875rem max(0.875rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+#cookie-title {
+  margin-bottom: 0.25rem;
+  font:
+    normal 1.25rem Georgia,
+    serif;
+}
+
+#cookie-banner p {
+  max-width: 75ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.eko-policy a,
+#cookie-banner a {
+  color: #52365e;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.cookie-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.cookie-actions button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #52365e;
+  border-radius: 2rem;
+  color: #52365e;
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.cookie-actions button:hover {
+  background: var(--color-soft);
+}
+
+#cookie-preferences {
+  margin-inline: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.eko-policy {
+  width: min(42rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+  line-height: 1.6;
+}
+
+.policy-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.eko-policy h1,
+.eko-policy h2 {
+  font:
+    normal 1.5rem Georgia,
+    serif;
+  margin-block: 1.75rem 0.5rem;
+}
+
+.eko-policy h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.75rem;
+}
+
+@media (width <= 720px) {
+  .cookie-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+.eko-final .footer .direction-switch {
+  flex-wrap: wrap;
+  align-items: center;
+}
