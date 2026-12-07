@@ -9,6 +9,13 @@
   --color-ink: #252323;
   --color-muted: #62635b;
   --color-accent: #c5b9d5;
+  --color-display-accent: #71637e;
+  --color-thread: #a08ab2;
+  --color-brand-link: #52365e;
+  --color-brand-action: #49344f;
+  --color-brand-hover: #35233c;
+  --color-brand-focus: #685d95;
+  --color-brand-surface: #f4eff5;
   --color-soft: #e7e3e9;
   --color-line: #d7d6cf;
 }
@@ -82,7 +89,7 @@ button:focus-visible,
 a:focus-visible,
 summary:focus-visible,
 input:focus-visible {
-  outline: 3px solid #685d95;
+  outline: 3px solid var(--color-brand-focus);
   outline-offset: 5px;
 }
 
@@ -146,6 +153,14 @@ input:focus-visible {
   gap: 32px;
   align-items: center;
   font-size: 12px;
+}
+
+.postmodern :is(.nav a, .bag-link, .footer a:not(.logo), .text-link) {
+  color: var(--color-brand-link);
+}
+
+.postmodern :is(.nav a, .bag-link, .footer a:not(.logo), .text-link):hover {
+  color: var(--color-brand-hover);
 }
 
 .nav :where(a:hover),
@@ -234,18 +249,18 @@ input:focus-visible {
   gap: 28px;
   margin-top: 34px;
   border-radius: 100px;
-  background: #252621;
+  background: var(--color-brand-action);
   color: #fff;
   padding: 15px 23px;
   font-size: 12px;
-  border: 1px solid #252621;
+  border: 1px solid var(--color-brand-action);
   transition:
     background 180ms,
     transform 180ms;
 }
 
 .pill:hover {
-  background: #494a40;
+  background: var(--color-brand-hover);
   transform: translateY(-2px);
 }
 
@@ -498,19 +513,19 @@ legend {
   place-items: center;
   width: 50px;
   height: 45px;
-  border: 1px solid #b1b2a8;
+  border: 1px solid var(--color-display-accent);
   border-radius: 4px;
   font-size: 12px;
 }
 
 .size input:checked + span {
-  background: #252621;
+  background: var(--color-brand-action);
   color: #fff;
-  border-color: #252621;
+  border-color: var(--color-brand-action);
 }
 
 .size input:focus-visible + span {
-  outline: 3px solid #685d95;
+  outline: 3px solid var(--color-brand-focus);
   outline-offset: 3px;
 }
 

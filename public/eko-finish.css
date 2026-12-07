@@ -110,6 +110,7 @@
 }
 
 .eko-detail-copy h3 {
+  color: var(--color-display-accent);
   font-family: Georgia, serif;
   font-weight: 400;
   font-size: 38px;
@@ -132,11 +133,16 @@
 #eko-motion-toggle {
   margin-top: 24px;
   padding: 10px 16px;
-  border: 1px solid var(--color-line);
+  border: 1px solid currentcolor;
   border-radius: 30px;
   background: none;
-  color: var(--color-ink);
+  color: var(--color-brand-link);
   font-size: 11px;
+}
+
+#eko-motion-toggle:hover {
+  color: var(--color-brand-hover);
+  background: var(--color-soft);
 }
 
 .eko-history {

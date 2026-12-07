@@ -1,10 +1,9 @@
 .checkout,
 #order-panel {
-  --plum: #49344f;
   --rule: #d6cbd8;
 
   color: #352939;
-  background: #f4eff5;
+  background: var(--color-brand-surface);
 }
 
 .checkout.frame {
@@ -36,6 +35,7 @@
     serif;
   letter-spacing: -0.045em;
   margin: 0.2em 0;
+  color: var(--color-brand-action);
 }
 
 :where(.checkout) p,
@@ -100,17 +100,23 @@
   min-height: 44px;
   border: 1px solid var(--rule);
   background: #fff;
-  color: var(--plum);
+  color: var(--color-brand-action);
   border-radius: 6px;
   font: inherit;
 }
 
 .text-action,
 .checkout-links a {
-  color: #52365e;
+  color: var(--color-brand-link);
   font: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.text-action:hover,
+.checkout-links a:hover {
+  color: var(--color-brand-hover);
+  text-decoration-thickness: 2px;
 }
 
 button.text-action {
@@ -124,7 +130,7 @@ button.text-action {
 .checkout-primary {
   border: 0;
   border-radius: 30px;
-  background: var(--plum);
+  background: var(--color-brand-action);
   color: white;
   padding: 14px 24px;
   font: inherit;
@@ -133,13 +139,17 @@ button.text-action {
 }
 
 .checkout-primary:hover {
-  background: #35233c;
+  background: var(--color-brand-hover);
 }
 
 :where(.checkout) button:disabled,
 :where(#order-panel) button:disabled {
   opacity: 0.55;
   cursor: default;
+}
+
+.line-actions button:hover:not(:disabled) {
+  background: var(--color-soft);
 }
 
 .bill {
