@@ -84,12 +84,12 @@
 }
 
 .reference-hero h1 {
+  color: var(--color-display-accent);
   font: 400 clamp(36px, 3.7vw, 66px) / 0.95 var(--font-display);
   letter-spacing: -0.065em;
 }
 
 .reference-hero h1 em {
-  color: var(--color-display-accent);
   font-weight: 400;
 }
 
@@ -132,7 +132,7 @@
 }
 
 .reference-story {
-  color: #ddd4e4;
+  color: var(--color-accent);
   background: #181719;
   padding: 26px;
 }
@@ -188,7 +188,7 @@
   font: 400 clamp(42px, 4.3vw, 72px) / 0.95 var(--font-display);
   letter-spacing: -0.065em;
   margin-top: 38px;
-  color: var(--color-brand-action);
+  color: var(--color-brand-link-hover);
 }
 
 .reference-history h2 em {
@@ -253,7 +253,7 @@
 .reference-intro a:hover,
 .reference-scroll:hover,
 .reference-history-foot a:hover {
-  color: var(--color-brand-hover);
+  color: var(--color-brand-link-hover);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -454,8 +454,12 @@
   padding-top: 110px;
 }
 
+.eko-final .eko-heading,
+.eko-guide-section > h2 {
+  color: var(--color-display-accent);
+}
+
 .eko-final .eko-heading {
-  color: var(--color-brand-action);
   font-size: clamp(48px, 6.5vw, 94px);
 }
 
@@ -562,14 +566,6 @@
   }
 }
 
-.eko-styleguide .eko-heading {
-  color: var(--color-ink);
-}
-
-.eko-final .eko-heading em {
-  color: var(--color-display-accent);
-}
-
 .eko-styleguide .eko-palette {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -649,6 +645,8 @@ body.eko-final {
 }
 
 .lotus-title {
+  color: var(--color-accent);
+  text-shadow: 0 1px 4px #07110e;
   font-family: var(--font-display);
   font-size: clamp(38px, 3.7vw, 58px);
   font-weight: 400;

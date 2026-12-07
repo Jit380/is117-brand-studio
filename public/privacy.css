@@ -67,12 +67,12 @@ html {
 
 :where(#cookie-banner) a:hover,
 .eko-policy a:hover {
-  color: var(--color-brand-hover);
+  color: var(--color-brand-link-hover);
   text-decoration-thickness: 2px;
 }
 
 .cookie-actions button:hover {
-  color: var(--color-brand-hover);
+  color: var(--color-brand-link-hover);
   background: var(--color-soft);
 }
 

@@ -8,10 +8,13 @@
   --color-paper: #f2f1ee;
   --color-ink: #252323;
   --color-muted: #62635b;
-  --color-accent: #c5b9d5;
-  --color-display-accent: #71637e;
+  --eko-lavender: #c5b9d5;
+  --eko-lavender-on-paper: #7955a3;
+  --color-accent: var(--eko-lavender);
+  --color-display-accent: var(--eko-lavender-on-paper);
   --color-thread: #a08ab2;
-  --color-brand-link: #52365e;
+  --color-brand-link: var(--eko-lavender-on-paper);
+  --color-brand-link-hover: #68488c;
   --color-brand-action: #49344f;
   --color-brand-hover: #35233c;
   --color-brand-focus: #685d95;
@@ -160,7 +163,7 @@ input:focus-visible {
 }
 
 .postmodern :is(.nav a, .bag-link, .footer a:not(.logo), .text-link):hover {
-  color: var(--color-brand-hover);
+  color: var(--color-brand-link-hover);
 }
 
 .nav :where(a:hover),
@@ -577,6 +580,10 @@ legend {
 .footer a {
   font-size: 11px;
   color: var(--color-muted);
+}
+
+.postmodern .footer-tagline {
+  color: var(--color-brand-link);
 }
 
 .footer .logo {

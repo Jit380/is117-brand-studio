@@ -115,7 +115,7 @@
 
 .text-action:hover,
 .checkout-links a:hover {
-  color: var(--color-brand-hover);
+  color: var(--color-brand-link-hover);
   text-decoration-thickness: 2px;
 }
 

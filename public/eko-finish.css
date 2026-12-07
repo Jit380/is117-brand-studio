@@ -141,7 +141,7 @@
 }
 
 #eko-motion-toggle:hover {
-  color: var(--color-brand-hover);
+  color: var(--color-brand-link-hover);
   background: var(--color-soft);
 }
 
