@@ -18,7 +18,7 @@
 
   if (new URLSearchParams(location.search).get("view") === "product") {
     document.body.classList.add("product-first");
-    $(".reference-panels").before($("#shirt"), $("#demo-bag"));
+    $("#main").prepend($(".topbar"), $("#shirt"), $("#demo-bag"));
     $("#shirt .eyebrow").textContent = "EKO / The collection";
   }
 

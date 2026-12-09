@@ -27,27 +27,26 @@
   background: var(--color-paper);
 }
 
-.eko-final:not(.product-first) .storefront-header {
-  position: absolute;
-  z-index: 4;
-  width: calc((100% - 4px) / 3 - 44px);
+.eko-final .reference-hero .topbar {
+  position: relative;
+  width: calc(100% - 44px);
   margin-inline: 22px;
   height: 65px;
   border: 0;
   gap: 10px;
 }
 
-.eko-final:not(.product-first) .storefront-header .eko-mark {
+.reference-hero .eko-mark {
   width: 55px;
 }
 
-.eko-final:not(.product-first) .storefront-header .nav {
+.reference-hero .nav {
   font-family: var(--font-display);
   font-size: 11px;
   gap: 14px;
 }
 
-.eko-final:not(.product-first) .storefront-header .bag-link {
+.reference-hero .bag-link {
   font-size: 10px;
   gap: 4px;
 }
@@ -58,14 +57,30 @@
   margin: 0 0 1rem;
 }
 
+@media (width <= 600px) {
+  .eko-final .reference-hero .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 65px;
+  }
+
+  .reference-hero .nav a,
+  .reference-hero .bag-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
+  }
+
+  .reference-hero .nav a:first-child {
+    display: inline-flex;
+  }
+}
+
 .reference-hero-copy {
   position: relative;
   z-index: 3;
-  padding: 75px 24px 0;
-}
-
-.product-first .reference-hero-copy {
-  padding-top: 10px;
+  padding: 10px 24px 0;
 }
 
 .reference-hero h1 {
@@ -76,15 +91,6 @@
 
 .reference-hero h1 em {
   font-weight: 400;
-}
-
-.shop-hero-action {
-  min-height: 44px;
-  margin-top: 1rem;
-}
-
-.product-first .shop-hero-action {
-  display: none;
 }
 
 .reference-watermark {
@@ -272,15 +278,7 @@
     height: max(780px, 100svh);
   }
 
-  .eko-final:not(.product-first) .storefront-header {
-    width: calc(100% - 44px);
-  }
-
   .reference-hero-copy {
-    padding-top: 85px;
-  }
-
-  .product-first .reference-hero-copy {
     padding-top: 20px;
   }
 

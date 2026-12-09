@@ -142,25 +142,6 @@ for (const width of [320, 375, 768, 1280]) {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const nav = page.getByRole("navigation", { name: "Main navigation" });
-    const shop = page.getByRole("link", { name: "Shop the shirt · $20" });
-    await expect(shop).toBeInViewport({ ratio: 1 });
-    await shop.click();
-    await expect(page.locator("#product-form")).toBeFocused();
-    await page.goto("/");
-
-    if (width <= 800) {
-      await page.locator("#story").scrollIntoViewIfNeeded();
-      const bag = page.getByRole("link", { name: "Bag 0" });
-      await expect(bag).toBeInViewport({ ratio: 1 });
-      await bag.click();
-      await expect(page.locator("#demo-bag")).toBeFocused();
-      await expect(
-        page.getByRole("heading", { name: "Your bag." }),
-      ).toBeInViewport();
-      await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
-      await expect(bag).toBeInViewport({ ratio: 1 });
-      await page.goto("/");
-    }
     for (const name of ["The meaning", "The shirt"]) {
       const link = nav.getByRole("link", { name, exact: true });
       await expect(link).toBeInViewport({ ratio: 1 });
@@ -176,11 +157,10 @@ for (const width of [320, 375, 768, 1280]) {
     await expect(meaning).toHaveCSS("outline-style", "solid");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/#product-form$/);
-    await expect(page.locator("#product-form")).toBeFocused();
-    await expect(
-      page.getByRole("radio", { name: "M", exact: true }),
-    ).toBeInViewport({ ratio: 1 });
+    await expect(page).toHaveURL(/#shirt$/);
+    await expect(page.locator("#shirt")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("Quantity", { exact: true })).toBeFocused();
     const group = page.getByRole("group", { name: "Choose your demo size" });
     await expect(group).toHaveAccessibleDescription(
       /size you usually wear.*Garment measurements are unavailable/,

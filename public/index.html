@@ -62,36 +62,34 @@
       <path class="thread-trace" />
       <circle class="thread-tip" r="3.5" />
     </svg>
-    <header class="topbar frame storefront-header">
-      <a class="logo" href="index.html" aria-label="EKO storefront home">
-        <img
-          class="eko-mark"
-          src="assets/eko-wordmark.svg"
-          alt="EKO"
-          width="220"
-          height="75"
-        />
-      </a>
-
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#meaning">The meaning</a>
-        <a href="#product-form">The shirt</a>
-      </nav>
-
-      <a class="bag-link" href="#demo-bag">
-        Bag <span id="bag-count">0</span>
-      </a>
-    </header>
     <main id="main" tabindex="-1">
       <div class="reference-panels">
         <section class="reference-hero" aria-labelledby="hero-title">
+          <header class="topbar frame">
+            <a class="logo" href="index.html" aria-label="EKO storefront home">
+              <img
+                class="eko-mark"
+                src="assets/eko-wordmark.svg"
+                alt="EKO"
+                width="220"
+                height="75"
+              />
+            </a>
+
+            <nav class="nav" aria-label="Main navigation">
+              <a href="#meaning">The meaning</a>
+              <a href="#shirt">The shirt</a>
+            </nav>
+
+            <a class="bag-link" href="#demo-bag">
+              Bag <span id="bag-count">0</span>
+            </a>
+          </header>
+
           <div class="reference-hero-copy">
             <h1 id="hero-title">
               A simple shirt.<br /><em>For all you carry.</em>
             </h1>
-            <a class="pill shop-hero-action" href="#product-form"
-              >Shop the shirt · $20</a
-            >
           </div>
           <span class="reference-watermark" aria-hidden="true">EKO</span>
           <img
@@ -158,7 +156,7 @@
       </div>
       <div class="reference-intro frame">
         <p>Less on the surface. More underneath.</p>
-        <a href="#product-form">Discover the shirt ↗</a>
+        <a href="#shirt">Discover the shirt ↗</a>
       </div>
       <section
         id="closer"
@@ -247,7 +245,12 @@
           A study in white / AI-generated botanical imagery
         </p>
       </section>
-      <section id="shirt" class="product frame" aria-labelledby="shirt-title">
+      <section
+        id="shirt"
+        tabindex="-1"
+        class="product frame"
+        aria-labelledby="shirt-title"
+      >
         <div class="product-photo">
           <img
             src="assets/eko-shirt-editorial.png"
@@ -268,12 +271,7 @@
           <div class="product-line">
             <span>White · Concept tee</span><strong>$20.00</strong>
           </div>
-          <form
-            id="product-form"
-            tabindex="-1"
-            aria-labelledby="shirt-title"
-            novalidate
-          >
+          <form id="product-form" aria-labelledby="shirt-title" novalidate>
             <label class="quantity-label"
               >Quantity
               <input
