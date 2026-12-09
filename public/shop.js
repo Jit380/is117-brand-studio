@@ -18,7 +18,7 @@
 
   if (new URLSearchParams(location.search).get("view") === "product") {
     document.body.classList.add("product-first");
-    $("#main").prepend($(".topbar"), $("#shirt"), $("#demo-bag"));
+    $(".reference-panels").before($("#shirt"), $("#demo-bag"));
     $("#shirt .eyebrow").textContent = "EKO / The collection";
   }
 
@@ -193,8 +193,13 @@
   }
   function receipt(order) {
     const section = element("div");
-    section.append(
+    const fullReference = element("details");
+    fullReference.append(
+      element("summary", `Order reference ${order.reference.slice(0, 12)}`),
       element("p", order.reference, "receipt-ref"),
+    );
+    section.append(
+      fullReference,
       lineList(order.items),
       element("strong", `Total · ${money(order.total)}`),
     );
@@ -276,6 +281,10 @@
     const items = bagLines();
     content.append(
       lineList(items),
+      element(
+        "p",
+        "Demo sizing only. Garment measurements are unavailable for this concept shirt.",
+      ),
       element("p", "Demo tax and shipping · $0.00"),
       element("p", `Total · ${money(total(items))}`),
       button("Confirm demo order", confirmOrder, "checkout-primary"),

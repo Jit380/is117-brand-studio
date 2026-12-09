@@ -26,14 +26,28 @@ for (const width of [320, 375, 768, 1280]) {
     await expect(page.locator("#review")).toBeFocused();
     expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
     await page.keyboard.press("Enter");
+    await expect(page.locator("#panel-content")).toContainText(
+      "Garment measurements are unavailable",
+    );
     const confirm = page.getByRole("button", { name: "Confirm demo order" });
     await confirm.evaluate((b) => {
       b.click();
       b.click();
     });
     await expect(page.locator("#panel-title")).toHaveText("Order confirmed.");
-    const ref = await page.locator(".receipt-ref").innerText();
+    const ref = await page.evaluate(
+      (k) => JSON.parse(localStorage.getItem(k))[0].reference,
+      key,
+    );
     expect(ref).toMatch(/^EKO-[a-f0-9-]{36}$/);
+    const shortRef = page.getByText(`Order reference ${ref.slice(0, 12)}`, {
+      exact: true,
+    });
+    await expect(shortRef).toBeVisible();
+    await expect(page.locator(".receipt-ref")).toBeHidden();
+    await shortRef.press("Enter");
+    await expect(page.locator(".receipt-ref")).toHaveText(ref);
+    await expect(page.locator(".receipt-ref")).toBeVisible();
     await page.reload();
     for (const productFirst of [false, true]) {
       if (productFirst) {
@@ -43,7 +57,10 @@ for (const width of [320, 375, 768, 1280]) {
         ).toBeInViewport();
       }
       await page.locator("[data-history]").first().click();
+      await expect(shortRef).toBeVisible();
+      await shortRef.click();
       await expect(page.locator(".receipt-ref")).toHaveText([ref]);
+      await expect(page.locator(".receipt-ref")).toBeVisible();
       await expect(page.locator("#panel-content")).toContainText(
         "Size M · Qty 2 · $40.00",
       );
@@ -111,3 +128,26 @@ for (const mode of ["corrupt", "blocked"]) {
     await expect(page.locator(".receipt-ref")).toHaveCount(0);
   });
 }
+
+test("receipts saved before the display change still expose their full identifier", async ({
+  page,
+}) => {
+  const legacyOrder = {
+    reference: "EKO-de0e1234-89ab-4cde-8123-456789abcdef",
+    items: [{ size: "M", quantity: 2, unitPrice: 2000 }],
+    total: 4000,
+  };
+  await page.addInitScript(
+    ({ key, legacyOrder }) => {
+      localStorage.setItem(key, JSON.stringify([legacyOrder]));
+    },
+    { key, legacyOrder },
+  );
+  await page.goto("/");
+  await page.locator("[data-history]").first().click();
+  await page.getByText("Order reference EKO-de0e1234", { exact: true }).click();
+  await expect(page.locator(".receipt-ref")).toHaveText(legacyOrder.reference);
+  expect(
+    await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key),
+  ).toEqual([legacyOrder]);
+});

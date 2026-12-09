@@ -62,34 +62,36 @@
       <path class="thread-trace" />
       <circle class="thread-tip" r="3.5" />
     </svg>
+    <header class="topbar frame storefront-header">
+      <a class="logo" href="index.html" aria-label="EKO storefront home">
+        <img
+          class="eko-mark"
+          src="assets/eko-wordmark.svg"
+          alt="EKO"
+          width="220"
+          height="75"
+        />
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#meaning">The meaning</a>
+        <a href="#product-form">The shirt</a>
+      </nav>
+
+      <a class="bag-link" href="#demo-bag">
+        Bag <span id="bag-count">0</span>
+      </a>
+    </header>
     <main id="main" tabindex="-1">
       <div class="reference-panels">
         <section class="reference-hero" aria-labelledby="hero-title">
-          <header class="topbar frame">
-            <a class="logo" href="index.html" aria-label="EKO storefront home">
-              <img
-                class="eko-mark"
-                src="assets/eko-wordmark.svg"
-                alt="EKO"
-                width="220"
-                height="75"
-              />
-            </a>
-
-            <nav class="nav" aria-label="Main navigation">
-              <a href="#meaning">The meaning</a>
-              <a href="#shirt">The shirt</a>
-            </nav>
-
-            <a class="bag-link" href="#demo-bag">
-              Bag <span id="bag-count">0</span>
-            </a>
-          </header>
-
           <div class="reference-hero-copy">
             <h1 id="hero-title">
               A simple shirt.<br /><em>For all you carry.</em>
             </h1>
+            <a class="pill shop-hero-action" href="#product-form"
+              >Shop the shirt · $20</a
+            >
           </div>
           <span class="reference-watermark" aria-hidden="true">EKO</span>
           <img
@@ -156,7 +158,7 @@
       </div>
       <div class="reference-intro frame">
         <p>Less on the surface. More underneath.</p>
-        <a href="#shirt">Discover the shirt ↗</a>
+        <a href="#product-form">Discover the shirt ↗</a>
       </div>
       <section
         id="closer"
@@ -266,7 +268,12 @@
           <div class="product-line">
             <span>White · Concept tee</span><strong>$20.00</strong>
           </div>
-          <form id="product-form" novalidate>
+          <form
+            id="product-form"
+            tabindex="-1"
+            aria-labelledby="shirt-title"
+            novalidate
+          >
             <label class="quantity-label"
               >Quantity
               <input
@@ -284,8 +291,8 @@
             <fieldset aria-describedby="size-help">
               <legend>Choose your demo size</legend>
               <p id="size-help">
-                Try any size in the demo bag. Garment measurements are
-                unavailable for this concept shirt.
+                For the demo, choose the size you usually wear in a regular tee.
+                Garment measurements are unavailable for this concept shirt.
               </p>
               <div class="sizes">
                 <label class="size"
@@ -328,7 +335,12 @@
           </p>
         </div>
       </section>
-      <section id="demo-bag" class="checkout frame" aria-labelledby="bag-title">
+      <section
+        id="demo-bag"
+        tabindex="-1"
+        class="checkout frame"
+        aria-labelledby="bag-title"
+      >
         <div class="bag-heading">
           <div>
             <p class="eyebrow">EKO / Demo checkout</p>
